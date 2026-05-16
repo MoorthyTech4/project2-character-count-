@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Counter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 400px;
+            background-color: white;
+            margin: 80px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            resize: none;
+            box-sizing: border-box;
+        }
+
+        .count {
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        .warning {
+            color: red;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Message Box</h2>
+
+        <p>200 characters max</p>
+
+        <textarea id="message" placeholder="Type your message..."></textarea>
+
+        <div class="count" id="counter">
+            0 / 200 characters
+        </div>
+
+        <div class="warning" id="warning">
+            Character limit exceeded!
+        </div>
+
+    </div>
+
+    <script>
+
+        let textArea = document.getElementById("message")
+        let counter = document.getElementById("counter")
+        let warning = document.getElementById("warning")
+
+        let maxLength = 200
+
+        textArea.addEventListener("input", () => {
+            let textLength = textArea.value.length
+            if (textLength > maxLength) {
+                textArea.value = textArea.value.substring(0, maxLength)
+                warning.style.display = "block"
+            }
+            else {
+                warning.style.display = "none"
+            }
+
+
+            let currentLength = textArea.value.length
+            let remaining = maxLength - currentLength
+
+            counter.textContent = currentLength + " / " + maxLength + " characters "
+        })
+
+    </script>
+
+</body>
+
+</html>
